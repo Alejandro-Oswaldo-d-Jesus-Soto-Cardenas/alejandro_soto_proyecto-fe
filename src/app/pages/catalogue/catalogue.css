@@ -1,0 +1,125 @@
+body{
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  url(/assets/prod-bg.jpeg) center/cover;
+}
+
+.container{
+  padding: 1rem;
+  text-align: center;
+}
+
+p{
+  color: white;
+    font-size: large;
+}
+
+h2{
+  color: #a30a0a;
+  font-size: xxx-large;
+  margin: 1rem 0 1rem 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Grid general */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin: 1rem;
+}
+
+/* Tarjeta parejita */
+.product-card {
+  background: #d6d6d642;
+  backdrop-filter: blur(5px);
+  padding: 20px;
+  border: #33333349 solid 0.5px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;            /* ✔ Permite que todo se distribuya uniformemente */
+  justify-content: space-between;    /* ✔ Hace que todas tengan la misma altura */
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.product-card:hover {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.8);
+  transform: scale(1.03);
+}
+
+/* Imagen uniforme */
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  box-shadow: #1818189d 0.1rem 0.1rem 0.1rem;
+  border-radius: 4px;
+}
+
+/* Información del producto */
+.product-info {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Nombre parejo */
+.product-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: left;
+  color: #b90000;
+}
+
+/* Precio + categoría alineados */
+.product-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Precio */
+.price {
+  font-size: 1rem;
+  color: #700000;
+}
+
+/* Badge parejo */
+.category-badge {
+  position: relative;
+  width: 70px;      /* ✔ Tamaño fijo para que no se descuadre */
+  height: 70px;
+  min-width: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imagen del tag */
+.category-badge .tag {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-45deg);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Texto centrado */
+.category-badge span {
+  position: absolute;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: white;
+  transform: rotate(-45deg);
+  text-align: center;
+  width: 80%;
+  pointer-events: none;
+  line-height: 1.1;
+  text-transform: uppercase;
+}

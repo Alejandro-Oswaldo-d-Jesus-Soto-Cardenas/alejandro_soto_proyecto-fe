@@ -1,0 +1,78 @@
+<!-- Hero / Carrusel -->
+<section class="hero-carousel">
+  <!-- Slides del carrusel -->
+  <div class="slides">
+    <div class="slide active" style="background-image: url('/assets/banner.jpg');"></div>
+    <div class="slide" style="background-image: url('/assets/wines2.png');"></div>
+    <div class="slide" style="background-image: url('/assets/tours.png');"></div>
+  </div>
+
+  <!-- Contenido del Hero encima de los slides -->
+  <div class="hero-content">
+    <h1>Bodega Reyna de Lunahuaná</h1>
+    <p>Brindamos las mejores experiencias a la par de los mejores brebajes</p>
+    <a href="/services" class="btn-primary">
+      <span>
+        Nuestros Servicios
+        <mat-icon class="arrow">arrow_right_alt</mat-icon>
+      </span>
+    </a>
+  </div>
+
+  <!-- Botones del carrusel -->
+  <div class="carousel-buttons">
+    <span class="btn-line active" data-index="0"></span>
+    <span class="btn-line" data-index="1"></span>
+    <span class="btn-line" data-index="2"></span>
+  </div>
+</section>
+
+<!-- Sobre Nosotros + Servicios -->
+<section id="about-services" class="about-services">
+  <div class="container">
+    <!-- Sobre Nosotros -->
+    <div class="about">
+      <h2>Sobre Nosotros</h2>
+      <p>En Bodega Reyna nos dedicamos a ofrecer productos de calidad y confianza para el día a día de nuestros clientes. 
+      Trabajamos con compromiso y calidez para brindar una atención cercana, precios justos y un servicio que se adapta a las necesidades de cada visitante.</p>
+    </div>
+    <!-- Servicios -->
+    <div class="services">
+      <h2>Nuestros Servicios</h2>
+      <div class="cards">
+        <div class="card">
+          <img src="assets/wines.png" alt="">
+          <h3>Vinos y Piscos</h3>
+          <p>Licores Completamente Artesanales de la mejor calidad.</p>
+        </div>
+        <div class="card">
+          <img src="assets/tours.png" alt="">
+          <h3>Guías Turísticas</h3>
+          <p>Rutas Guiadas y Educativas de la Producción.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Productos (usando el nuevo componente) -->
+<app-products></app-products>
+
+<hr>
+<!-- Contacto -->
+<section class="contact">
+  <h2>Contáctanos</h2>
+  <div class="contact-flex">
+    <form>
+      <input type="text" placeholder="Nombre">
+      <input type="email" placeholder="Correo">
+      <input type="phone" placeholder="Nº Telefónico">
+      <textarea placeholder="Mensaje"></textarea>
+      <button type="submit"><mat-icon class="arrow">arrow_upwards</mat-icon>Enviar</button>
+    </form>
+    <div class="contact-image">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d606.9997165285844!2d-76.10487611042696!3d-12.917420453006251!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x910fe9c10d2900ed%3A0x8fbf04e9c85da10c!2sBodega%20Reina%20de%20Lunahuan%C3%A1!5e1!3m2!1sen!2spe!4v1758679835377!5m2!1sen!2spe" 
+      width="1000" height="450" style="border:0;" allowfullscreen="false" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>

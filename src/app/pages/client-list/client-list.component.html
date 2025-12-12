@@ -1,0 +1,117 @@
+<div>
+  <app-admin-pages-nav></app-admin-pages-nav>
+</div>
+
+<div class="client-container">
+<fieldset><legend><h2>Clientes</h2></legend>
+
+<div id="toggleCards" >
+  <button (click)="toggleCards()">
+  {{ showCards ? 'Ocultar Tarjetas' : 'Mostrar Tarjetas' }}
+</button>
+</div>
+
+<div class="client-container">
+  <!-- Overlay para formulario -->
+<div class="overlay" *ngIf="showForm">
+  <div class="modal">
+    <button class="close-btn" (click)="closeForm()"><mat-icon>close</mat-icon></button>
+
+    <!-- Formulario reutilizable -->
+    <app-client-form (addClient)="addClient($event)" [clientToEdit]="clientToEdit"
+    (updateClient)="updateClient($event)"
+    (cancel)="clientToEdit = null"></app-client-form>
+  </div>
+</div>
+
+  <div class="add-card">
+      <div><button class="add-btn" (click)="openForm()"><mat-icon class="add-icon">add</mat-icon>AGREGAR</button></div>
+      <div class="inner-box">
+      <h3>Nombre(s), Apellidos</h3>
+        <p><strong></strong>Nº de Teléfono</p>
+        <p>Tipo de Documento</p>
+        <p>Número de Documento</p>
+      </div>
+</div>
+</div>
+
+
+</fieldset>
+</div>
+  <!-- Lista de clientes a la derecha -->
+<div *ngIf="showCards">
+<h2>TARJETAS DE CLIENTES</h2>
+<app-draggable-carousel [items]="clients" [title]="'Clientes'" [itemTemplate]="clientCard">
+  <ng-template #clientCard let-client>
+      <div class="client-list" >
+        <div class="client-card" *ngFor="let client of clients; index as i">
+          <img src="assets/maleUser.jpg" alt="User Profile Pic">
+            <div class="inner-box">
+              <h3>{{client.name}}, {{client.surname}}</h3>
+              <p><strong>Teléfono: </strong> {{client.phone}}</p>
+              <p><strong>Tipo Documento: </strong>{{client.docType}}</p>
+              <p><strong>Número Documento: </strong>{{client.docNum}}</p>
+            </div>
+        </div>
+      </div>
+  </ng-template>
+</app-draggable-carousel>
+</div>
+<!-- Tabla dinámica -->
+<div class="tbt">
+<fieldset><legend><h2>Listado de Clientes</h2></legend>
+
+<!-- Filtros -->
+<div class="filters-bar">
+  <label>¿Busca algo en particular?</label>
+  <mat-icon class="search">search</mat-icon>
+  <input type="search" [(ngModel)]="searchTerm" placeholder="Nombre o Apellidos">
+
+  <select [(ngModel)]="statusFilter" name="statusFilter">
+    <option value="Todos">Todos</option>
+    <option value="Activo">Activo</option>
+    <option value="Inactivo">Inactivo</option>
+  </select>
+
+  <select [(ngModel)]="docTypeFilter" name="docTypeFilter">
+    <option value="Todos">Todos</option>
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+  </select>
+</div>
+
+<!-- Mensaje si está vacía -->
+
+<div class="tb">
+
+<table *ngIf="clients.length > 0" border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Apellidos</th>
+    <th>Teléfono</th>
+    <th>Tipo de Documento</th>
+    <th>Número de Documento</th>
+    <th>Fecha de adición</th>
+    <th>Estado</th>
+    <th>Acciones</th>
+  </tr>
+
+<!-- Recorrido con Pipe -->
+<tr *ngFor="let client of clients | clientFilter:statusFilter:docTypeFilter:searchTerm; let i = index; trackBy: trackById">
+  <td>{{ client.id }}</td>
+  <td>{{ client.name }}</td>
+  <td>{{ client.surname }}</td>
+  <td>{{ client.phone }}</td>
+  <td>{{ client.docType }}</td>
+  <td>{{ client.docNum }}</td>
+  <td>{{ client.date | date:'dd/mm/yyyy h:mm a' }}</td>
+  <td [ngClass]="client.status ? 'status-active' : 'status-inactive'">{{ client.status ? 'Activo' : 'Inactivo' }}</td>
+
+  <td><button class="restore-btn" (click)="restoreClient(i)"><mat-icon>play_arrow</mat-icon></button>
+    <button class="delete-btn" (click)="removeClient(i)"><mat-icon>pause</mat-icon></button>
+    <button class="edit-btn"(click)="openForm(i)"><mat-icon>edit</mat-icon></button></td>
+  </tr>
+
+</table>
+</div>
+</fieldset>

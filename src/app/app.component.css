@@ -1,0 +1,28 @@
+/* Asegura que toda la página use flexbox vertical */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+app-header{
+  margin-bottom: 6.6rem;
+}
+
+/* El contenedor principal (donde están header, contenido y footer) */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* 100% del alto de la ventana */
+}
+
+/* El contenido ocupa todo el espacio disponible */
+.main-content {
+  flex: 1; /* empuja el footer hacia abajo */
+}
+
+/* El footer siempre abajo */
+app-footer {
+  margin-top: auto;
+}

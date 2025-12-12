@@ -1,0 +1,41 @@
+/* Estilos globales opcionales */
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(255, 255, 255);
+}
+
+/* Para Formularios*/
+input{
+  font-family: "Montserrat", sans-serif;
+  border-radius: 5px;
+}
+
+textarea{
+  font-family: "Montserrat", sans-serif;
+}
+/*Etiquetas*/
+label{
+  color: rgb(92, 84, 84);
+}
+/*Botones*/
+button{
+  font-family: "Montserrat", sans-serif;
+  border: 0;
+}
+
+button:hover {
+  cursor: pointer;
+}
+/*Inputs de Selección*/
+select{
+  font-family: "Montserrat", sans-serif;
+  border-radius: 5px;
+}
+
+/*Texto a Resaltar*/
+strong{
+  color: #990505;
+}
+

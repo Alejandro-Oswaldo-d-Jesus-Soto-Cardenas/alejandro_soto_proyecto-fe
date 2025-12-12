@@ -1,0 +1,31 @@
+<body>
+  
+  <div class="container">
+    <h2 class="section-title">Vinos y Piscos Artesanales</h2>
+    <p class="section-subtitle">
+      Producción de bebidas elaboradas con métodos tradicionales y uvas seleccionadas del valle.
+    </p>
+    
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of featuredProducts">
+      <div class="product-image-container">
+        <img src="assets/winePlaceholder.webp" class="product-image" (error)="onImageError($event)" loading="lazy">
+      </div>
+
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+
+        <div class="product-price">
+          <span class="price">{{ product.unitPrice | currency:'S/. ':'symbol':'1.2-2' }}</span>
+
+          <div class="category-badge">
+            <img class="tag" src="assets/tag.png" alt="">
+            <span>{{ product.category }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</body>

@@ -1,0 +1,41 @@
+<!-- Overlay para el formulario -->
+<form [formGroup]="methodForm" (ngSubmit)="onSubmit()" class="form">
+
+<div class="message-box success-msg" *ngIf="successMessage">{{ successMessage }}</div>
+<div class="message-box error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <h1>{{ methodToEdit ? 'Editar Método de Pago' : 'Agregar Método de Pago' }}</h1>
+
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" formControlName="name" [ngClass]="{'is-invalid': name?.invalid && (name?.dirty || name?.touched), 'is-valid': name?.valid}" />
+        <small class="error-msg-small" *ngIf="name?.invalid && (name?.dirty || name?.touched)">
+            Nombre es obligatorio
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea formControlName="description" [ngClass]="{'is-invalid': description?.invalid && (description?.dirty || description?.touched), 'is-valid': description?.valid}"></textarea>
+        <small class="error-msg-small" *ngIf="description?.invalid && (description?.dirty || description?.touched)">
+            La descripción es obligatoria
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Cargo Extra</label>
+        <input type="number" formControlName="extraCharges" [ngClass]="{'is-invalid': extraCharges?.invalid && (extraCharges?.dirty || extraCharges?.touched), 'is-valid': extraCharges?.valid}" />
+        <small class="error-msg-small" *ngIf="extraCharges?.invalid && (extraCharges?.dirty || extraCharges?.touched)">
+        Ingresa un valor válido
+        </small>
+
+      </div>
+
+      <div class="buttons">
+        <button type="submit" [disabled]="methodForm.invalid">
+          {{ methodToEdit ? 'Actualizar' : 'Agregar' }}
+        </button>
+      </div>
+
+    </form>
+

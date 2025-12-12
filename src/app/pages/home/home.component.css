@@ -1,0 +1,273 @@
+/* --- Hero --- */
+.hero-carousel {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.slides {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5); /* overlay oscuro */
+  z-index: 1;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 180px;
+}
+
+.carousel-buttons {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.carousel-buttons .btn-line {
+  display: inline-block;
+  width: 150px;
+  height: 5px;
+  background: #ffffff7a;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-buttons .btn-line:hover {
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.carousel-buttons .btn-line.active {
+  opacity: 2;
+  background: #a00000;
+}
+
+.hero-content h1 {
+  font-family: "UnifrakturMaguntia", cursive;
+  margin-bottom: 0px;
+  text-shadow: #000000 3px 5px;
+  font-size: 4.5rem;
+  animation: fadeIn 1s ease-in;
+}
+
+.hero-content p {
+  margin-top: 9px;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  animation: fadeIn 1.5s ease-in;
+  text-transform: uppercase;
+}
+.btn-primary {
+  background:  #410303; 
+  border-bottom: #220404 solid 4px;
+  border-right: #220404 solid 4px;
+  color: #fafafa;
+  padding: 15px 30px;
+  font-weight: bold;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.5s ease-out;
+}
+
+.btn-primary span {
+  display: inline-block;
+  transition: transform 0.5s ease-in-out;
+}
+
+.btn-primary:hover {
+  background: #a11414;
+}
+
+.btn-primary:hover span {
+  transform: translateX(5px); /* Mueve el texto hacia la derecha */
+}
+
+.arrow{
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+
+/* --- Sobre Nosotros + Servicios --- */
+.about-services .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  padding: 80px 20px;
+}
+.about, .services {
+  flex: 1 1 400px;
+}
+.about h2, .services h2 {
+  color: #b90000;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.about p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+.services img{
+  border-radius: 5px;
+  object-fit: cover;
+  width: 300px;
+  height: 200px;
+}
+/* Tarjetas de Servicios */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 5px;
+  margin-top: 20px;
+}
+.card {
+  border: #afafaf4b solid 0.5px;
+  padding: 25px;
+  border-radius: 5px;
+  text-align: center;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+.card h3 {
+  margin: 10px 0;
+  color: #b90000;
+}
+.card p {
+  color: #333;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* --- Contacto --- */
+.contact {
+  padding: 80px 20px;
+  background: #fff;
+}
+.contact h2 {
+  text-transform: uppercase;
+  color: #b90000;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.contact-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+.contact input, textarea {
+  padding: 12px;
+  width: 600px;
+  border-radius: 5px;
+  border: #afafaf4b solid 0.5px;
+  font-size: 1rem;
+}
+
+textarea{
+  min-width: 600px; 
+  max-width: 600px; 
+  min-height: 20px; 
+  max-height: 178px; 
+}
+
+.contact input:focus {
+  outline: none;
+  border: 1px solid #ff0000;
+}
+
+textarea:focus {
+  outline: none;
+  border: 1px solid #ff0000;
+}
+
+.contact .arrow{
+  vertical-align: middle;
+  margin-right: 2px;
+}
+
+.contact button {
+  text-transform: uppercase;
+  font-size: medium;
+  background: #b90000;
+  border-bottom: #220404 solid 4px;
+  color: #fff;
+  padding: 13px 20px 13px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  width: 150px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.contact button:hover {
+  background: #490000;
+  transform: translateY(-3px);
+}
+.contact-image {
+  border-left: #380606 solid 1px;
+  padding-left: 100px;
+}
+
+/* --- Animaciones --- */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+/* --- Responsive --- */
+@media(max-width:900px){
+  .about-services .container, .contact-flex {
+    flex-direction: column;
+  }
+  .contact-image img {
+    height: 300px;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}

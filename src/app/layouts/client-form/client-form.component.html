@@ -1,0 +1,113 @@
+
+
+<form #form="ngForm"(ngSubmit)="onSubmit()" class="client-form">
+
+<!-- Mensaje de validación -->
+<div *ngIf="message" 
+     [ngClass]="{'success-msg': messageType === 'success', 'error-msg': messageType === 'error'}"
+     class="message-box">
+  {{ message }}
+</div>
+
+  <h1>AGREGAR CLIENTE</h1>
+
+  <!-- Nombre -->
+<div class="form-group">
+  <label>Nombre(s):</label>
+  <input 
+    type="text" 
+    [(ngModel)]="name" 
+    name="name" 
+    #nameCtrl="ngModel"
+    pattern="^[A-Za-zÁÉÍÓÚáéíóúÜüÑñ ,.'()-]+$"
+    required
+    [ngClass]="{'is-invalid': nameCtrl.invalid && nameCtrl.touched, 'is-valid': nameCtrl.valid && nameCtrl.touched}">
+  <div *ngIf="nameCtrl.invalid && nameCtrl.touched" class="error-msg-small">
+    <small>El nombre solo debe contener letras.</small>
+  </div>
+</div>
+
+  <!-- Apellidos -->
+<div class="form-group">
+  <label>Apellidos:</label>
+  <input 
+    type="text" 
+    [(ngModel)]="surname" 
+    name="surname" 
+    #surnameCtrl="ngModel"
+    pattern="^[A-Za-zÁÉÍÓÚáéíóúÜüÑñ ,.'()-]+$"
+    required
+    [ngClass]="{'is-invalid': surnameCtrl.invalid && surnameCtrl.touched, 'is-valid': surnameCtrl.valid && surnameCtrl.touched}">
+  <div *ngIf="surnameCtrl.invalid && surnameCtrl.touched" class="error-msg-small">
+    <small>Los apellidos solo deben contener letras.</small>
+  </div>
+</div>
+
+<!-- Número de Móvil -->
+<div class="form-group">
+ <label>Número Telefónico:</label>
+  <input 
+    type="tel" 
+    [(ngModel)]="phone" 
+    name="phone" 
+    #telCtrl="ngModel"
+    pattern="9[0-9]{8}"
+    [maxlength]="9"
+    placeholder="000-000-000"
+    required
+    [ngClass]="{'is-invalid': telCtrl.invalid && telCtrl.touched, 'is-valid': telCtrl.valid && telCtrl.touched}">
+  <div *ngIf="telCtrl.invalid && telCtrl.touched" class="error-msg-small">
+    <small>Debe contener 9 dígitos.</small>
+  </div>
+</div>
+    <!-- Categoría -->
+  <!-- Tipo de Documento -->
+<div class="form-group">
+<label>Tipo de Documento de Identidad:</label>
+<select 
+  name="docType" 
+  [(ngModel)]="docType"
+  #docTypeCtrl="ngModel"
+  (change)="docNum = ''; docCtrl.control.reset()"
+  required
+  [ngClass]="{
+    'is-invalid': docTypeCtrl.invalid && docTypeCtrl.touched,
+    'is-valid': docTypeCtrl.valid && docTypeCtrl.touched
+  }">
+  <option value="">Seleccione una categoría</option>
+  <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+</select>
+<div *ngIf="docTypeCtrl.invalid && docTypeCtrl.touched" class="error-msg-small">
+  <small>Debe seleccionar una categoría.</small>
+</div>
+</div>
+
+
+<!-- Número de Documento -->
+<div class="form-group">
+  <label>Número de Documento de Identidad:</label>
+  <input 
+    type="tel"
+    [(ngModel)]="docNum"
+    name="docNum"
+    #docCtrl="ngModel"
+    [pattern]="docType === 'DNI' ? '^[0-9]{8}$' : '^[A-Za-z0-9]{1,15}$'"
+    [maxlength]="docType === 'DNI' ? 8 : 15"
+    required
+    [ngClass]="{
+      'is-invalid': docCtrl.invalid && docCtrl.touched,
+      'is-valid': docCtrl.valid && docCtrl.touched
+    }">
+
+  <!-- Mensaje dinámico según el tipo de documento -->
+  <div *ngIf="docCtrl.invalid && docCtrl.touched" class="error-msg-small">
+    <small *ngIf="docType === 'DNI'">El DNI debe tener exactamente 8 dígitos.</small>
+    <small *ngIf="docType === 'CNE'">El CNE puede tener hasta 15 dígitos.</small>
+    <small *ngIf="!docType">Seleccione un tipo de documento primero.</small>
+  </div>
+</div>
+
+  <!-- Botón -->
+  <button type="submit" [disabled]="form.invalid">AGREGAR</button>
+
+</form>

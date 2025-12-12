@@ -1,0 +1,168 @@
+/* Contenedor del formulario de productos */
+.client-form {
+  display: flex; /* Usamos flexbox para organizar los elementos */
+  flex-direction: column; /* Colocamos los elementos en columna */
+  gap: 0.5rem; /* Espacio entre los elementos del formulario */
+  padding: 1.5rem; /* Espacio interno alrededor del contenido */
+  width: 300px; /* Ancho fijo del formulario */
+}
+
+/*Clase para estilo de etiqueta en bordes*/
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 300px;
+}
+
+label{
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background: #fff;
+  font-size: 14px;
+  color: #555;
+  font-weight: bold;
+}
+
+.client-form h1{  
+  border-bottom: 1px solid rgb(255, 0, 0);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.911);
+  font-size: 23px;
+  text-align: center;
+  color: #ff0000;
+}
+
+/* Estilos responsivos para pantallas pequeñas */
+@media (max-width: 768px) {
+  .client-container {
+    flex-direction: column; /* Coloca los elementos en columna */
+    align-items: center; /* Centra horizontalmente */
+  }
+
+  .client-form {
+    width: 90%; /* Ajusta el ancho del formulario a la pantalla */
+  }
+
+  .client-list {
+    justify-content: center; /* Centra la lista de productos */
+  }
+}
+
+/* Estilos de los inputs del formulario */
+.client-form input {
+  width: 100%;
+  font-size: 14px;
+  border-radius: 6px;
+  outline: none;
+  font-style: italic;
+  color: #0a0a0a;
+  padding: 0.5rem; 
+  border: 1px solid #ff0000;
+  transition: all 0.3s ease; 
+}
+
+/* Estilos al enfocar los inputs */
+.client-form input:focus {
+  border-color: #ffee00; /* Borde azul */
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.5); /* Sombra azul suave */
+  outline: none; /* Quita el borde por defecto del navegador */
+}
+
+/* Estilos de los inputs del formulario */
+.client-form select {
+  font-size: 14px;
+  font-style: italic;
+  width: 106%;
+  color: #0a0a0a;
+  padding: 0.5rem; 
+  border: 1px solid #ff0000; 
+  transition: all 0.3s ease; 
+}
+
+/* Estilos al enfocar los inputs */
+.client-form select:focus {
+  border-color: #ffee00; /* Borde azul */
+  box-shadow: 0 0 5px rgba(109, 155, 255, 0.5);
+  outline: none; 
+  transition: all 0.3s ease; 
+}
+
+/* Botón principal del formulario */
+.client-form button {
+  margin: auto;
+  background-color: #272727;
+  color: white; /* Texto en blanco */
+  padding: 0.5rem; /* Espaciado interno */
+  font-weight: bold; /* Texto en negrita */
+  transition: all 0.3s ease;  /* Animación suave */
+}
+
+/* Efecto al pasar el mouse sobre el botón */
+.client-form button:hover {
+  background-color: #ff0000; /* Cambia a un azul más claro */
+  transform: scale(1.1); /* Aumenta ligeramente el tamaño */
+  transition: all 0.3s ease; 
+}
+
+.message-box {
+  padding: 10px;
+  margin-bottom: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.success-msg {
+  background-color: #3fff05;
+  color: #000000;
+  border: 1px solid #ffffff;
+  box-shadow: 0 4px 6px rgba(255, 255, 255, 0.2); 
+}
+
+.error-msg {
+  background-color: #ff091d;
+  color: #ffffff;
+  box-shadow: 1px 4px 4px rgba(255, 0, 0, 0.075); 
+}
+
+.is-invalid {
+  border: 2px solid red;
+}
+.is-valid {
+  border: 2px solid green;
+}
+.error-msg-small {
+  color: #ff0000;
+  font-size: 15px;
+}
+
+.custom-upload {
+  border-radius: 5px;
+  cursor: pointer;
+  font-style: italic;
+  color: #0a0a0a;
+  padding: 0.5rem; 
+  border: 1px solid #ff0000; 
+  transition: border-color 0.3s, box-shadow 0.3s; 
+}
+
+.custom-upload:hover {
+  border-color: #ffee00; /* Borde azul */
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.5); /* Sombra azul suave */
+  outline: none; /* Quita el borde por defecto del navegador */
+}
+
+.preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.preview img {
+  max-width: 150px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}

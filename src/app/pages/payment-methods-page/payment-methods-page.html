@@ -1,0 +1,122 @@
+<div>
+  <app-admin-pages-nav></app-admin-pages-nav>
+</div>
+
+<div class="container">
+  <fieldset>
+    <legend><h2>Métodos de Pago</h2></legend>
+
+    <!-- Botón para mostrar tarjetas -->
+    <div id="toggleCards">
+      <button (click)="showCards = !showCards">
+        {{ showCards ? 'Ocultar Tarjetas' : 'Mostrar Tarjetas' }}
+      </button>
+    </div>
+
+    <!-- Overlay para el formulario -->
+    <div class="overlay" *ngIf="showForm">
+      <div class="modal">
+        <button class="close-btn" (click)="closeForm()"><mat-icon>close</mat-icon></button>
+
+        <!-- Formulario reutilizable -->
+        <app-payment-method-form (addMethod)="addMethod($event)" [methodToEdit]="methodToEdit"
+          (updateMethod)="updateMethod($event)"
+          (formClosed)="closeForm()">
+        </app-payment-method-form>
+      </div>
+    </div>
+
+    <!-- Tarjeta para agregar nuevo método -->
+    <div class="add-card">
+      <div>
+        <button class="add-btn" (click)="openForm()">
+          <mat-icon class="add-icon">add</mat-icon>AGREGAR
+        </button>
+      </div>
+      <div class="inner-box">
+        <h3>Nombre del Método</h3>
+        <p>Descripción</p>
+        <p>Cargos Adicionales</p>
+        <p>Estado</p>
+      </div>
+    </div>
+
+  </fieldset>
+</div>
+
+<!-- TARJETAS DE MÉTODOS DE PAGO -->
+<div *ngIf="showCards">
+  <h2>TARJETAS DE MÉTODOS DE PAGO</h2>
+  <div class="list">
+    <div class="card" *ngFor="let m of filteredMethods">
+      <div class="inner-box">
+        <h3>{{ m.name }}</h3>
+        <p>{{ m.description }}</p>
+        <p>Cargo: <strong>S/. {{ m.extraCharges }}</strong></p>
+        <p>{{ m.addedAt | date:'medium' }}</p>
+        <div class="status" [class.active]="m.status" [class.inactive]="!m.status">
+          {{ m.status ? 'Activo' : 'Inactivo' }}
+        </div>
+        <div class="actions">
+          <button (click)="openForm(m)">Editar</button>
+          <button *ngIf="m.status" class="danger" (click)="deleteMethod(m)">Desactivar</button>
+          <button *ngIf="!m.status" class="success" (click)="restoreMethod(m)">Restaurar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLA DE MÉTODOS DE PAGO -->
+<div class="tbt">
+  <fieldset>
+    <legend><h2>Listado de Métodos de Pago</h2></legend>
+
+    <!-- Filtros -->
+    <div class="filters-bar">
+      <label>¿Busca algo en particular?</label>
+      <mat-icon class="search">search</mat-icon>
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Nombre del método">
+      <select [(ngModel)]="statusFilter">
+        <option value="Todos">Todos</option>
+        <option value="Activos">Activos</option>
+        <option value="Inactivos">Inactivos</option>
+      </select>
+    </div>
+
+    <!-- Tabla -->
+    <div class="tb">
+      <table *ngIf="filteredMethods.length > 0" border="1" cellpadding="5">
+        <tr>
+          <th>Nombre del Método</th>
+          <th>Descripción del Método</th>
+          <th>Cargos Extras</th>
+          <th>Fecha de Adición</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+        <tr *ngFor="let m of filteredMethods; let i = index">
+          <td>{{ m.name }}</td>
+          <td>{{ m.description }}</td>
+          <td>S/. {{ m.extraCharges }}</td>
+          <td>{{ m.addedAt | date:'dd/mm/yyyy h:mm a' }}</td>
+          <td [ngClass]="m.status ? 'status-active' : 'status-inactive'">
+            {{ m.status ? 'Activo' : 'Inactivo' }}
+          </td>
+          <td>
+            <button class="restore-btn" *ngIf="!m.status" (click)="restoreMethod(m)">
+              <mat-icon>play_arrow</mat-icon>
+            </button>
+            <button class="delete-btn" *ngIf="m.status" (click)="deleteMethod(m)">
+              <mat-icon>pause</mat-icon>
+            </button>
+            <button class="edit-btn" (click)="openForm(m)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </table>
+      <p *ngIf="filteredMethods.length === 0">No se encontraron métodos de pago.</p>
+    </div>
+  </fieldset>
+</div>

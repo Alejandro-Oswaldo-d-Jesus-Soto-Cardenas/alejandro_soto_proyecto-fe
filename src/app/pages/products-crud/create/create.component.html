@@ -1,0 +1,59 @@
+<!-- src/app/pages/products-crud/create/create.component.html -->
+<div class="container">
+  <h2 class="title">Crear Producto</h2>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+    <div class="form-group">
+      <label for="name">Nombre:</label>
+      <input id="name" formControlName="name" type="text">
+      <div *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched" class="error">
+        El nombre es obligatorio.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="category">Categoría:</label>
+      <input id="category" formControlName="category" type="text">
+      <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched" class="error">
+        La categoría es obligatoria.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="stock">Stock:</label>
+      <input id="stock" formControlName="stock" type="number">
+      <div *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched" class="error">
+        El stock debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="unitPrice">Precio Unitario (PEN):</label>
+      <input id="unitPrice" formControlName="unitPrice" type="number" step="0.01">
+      <div *ngIf="productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched" class="error">
+        El precio debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="status">Estado:</label>
+      <div class="switch-container">
+        <input id="status" formControlName="status" type="checkbox">
+        <span class="switch-label">Activar</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="volumeMl">Volumen (ml):</label>
+      <input id="volumeMl" formControlName="volumeMl" type="number">
+      <div *ngIf="productForm.get('volumeMl')?.invalid && productForm.get('volumeMl')?.touched" class="error">
+        El volumen debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="alcoholPercentage">Porcentaje de Alcohol (%):</label>
+      <input id="alcoholPercentage" formControlName="alcoholPercentage" type="number" step="0.01">
+      <div *ngIf="productForm.get('alcoholPercentage')?.invalid && productForm.get('alcoholPercentage')?.touched" class="error">
+        El porcentaje debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save" [disabled]="productForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-back" (click)="onCancel()">Cancelar</button>
+    </div>
+  </form>
+</div>

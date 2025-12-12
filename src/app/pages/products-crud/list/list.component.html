@@ -1,0 +1,73 @@
+<div>
+  <app-admin-pages-nav></app-admin-pages-nav>
+</div>
+
+  <fieldset><legend><h2>Productos</h2></legend></fieldset>
+
+<div class="container">
+  <div class="header-actions">
+<div class="filters-bar">
+  <mat-icon class="search">search</mat-icon>
+  <input 
+    type="text" 
+    (input)="filterProducts($event)" 
+    placeholder="Buscar por nombre..." 
+    class="search-input" 
+    [attr.aria-label]="'Buscar productos'"
+  />
+  </div>
+      <a routerLink="/admin/products/create" class="btn btn-add" [attr.aria-label]="'Añadir nuevo producto'">
+      Añadir Producto
+    </a>
+  </div>
+  <div class="table-wrapper">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th (click)="sort('name')" class="sortable" scope="col">Nombre</th>
+          <th (click)="sort('category')" class="sortable" scope="col">Categoría</th>
+          <th (click)="sort('stock')" class="sortable" scope="col">Stock</th>
+          <th (click)="sort('unitPrice')" class="sortable" scope="col">Precio</th>
+          <th (click)="sort('volumeMl')" class="sortable" scope="col">Volumen</th>
+          <th (click)="sort('alcoholPercentage')" class="sortable" scope="col">Alcohol (%)</th>
+          <th (click)="sort('description')" class="sortable" scope="col">Descripción</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr 
+          *ngFor="let product of filteredProducts; trackBy: trackByFn" 
+          class="product-row" 
+          [ngClass]="{'highlight-row': product.status}"
+        >
+          <td class="product-name">{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.stock }}</td>
+          <td>S/. {{ product.unitPrice}}</td>
+          <td>{{ product.volumeMl || 'N/A' }} ml.</td>
+          <td>{{ product.alcoholPercentage != null ? (product.alcoholPercentage | number:'1.2-2') + ' %' : 'N/A' }}</td>
+          <td>{{ product.description || 'Sin descripción.' }}</td>
+          <td class="actions">
+            <a 
+              routerLink="/admin/products/edit/{{ product.id }}" 
+              class="btn btn-edit" 
+              [attr.aria-label]="'Editar producto ' + product.name"
+            >Editar</a>
+            <button 
+              (click)="toggleProductStatus(product.id!, product.status)" 
+              class="btn btn-toggle" 
+              [ngClass]="{'btn-active': product.status, 'btn-inactive': !product.status}"
+              [attr.aria-label]="'Cambiar estado de ' + product.name + ' a ' + (product.status ? 'desactivado' : 'activado')"
+            >
+              {{ product.status ? 'Desactivar' : 'Activar' }}
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredProducts.length === 0" class="no-results">
+          <td colspan="8">No se encontraron productos. <a routerLink="/admin/products/create" class="btn-link">Añadir uno ahora</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="loading" class="loading">Cargando productos...</div>
+</div>

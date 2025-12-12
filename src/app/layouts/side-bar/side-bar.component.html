@@ -1,0 +1,45 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+  <section class="blur">
+    <div class="sidebar" [class.open]="!collapsed">
+        <img src="assets/vawLogo.png" class="toggle-btn" (click)="toggleSidebar()" alt="">
+          <h1 class="sidebar-logotype">VINUM AW</h1>
+
+      <hr class="section-divider">
+      
+      <h3>SECCIONES</h3>
+      <nav class="side-nav-bar">
+        <ul>
+          <li>
+            <a routerLink="/catalogue" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+              <mat-icon>book</mat-icon> Catálogo
+            </a>
+          </li>
+          <li>
+            <a routerLink="/ofertas" routerLinkActive="active">
+              <mat-icon>local_offer</mat-icon> Ofertas
+            </a>
+          </li>
+          <li>
+            <a routerLink="/about_us" routerLinkActive="active">
+              <mat-icon>history_edu</mat-icon> Historia
+            </a>
+          </li>
+          <li>
+            <a routerLink="/contact" routerLinkActive="active">
+              <mat-icon>contacts</mat-icon> Contacto
+            </a>
+          </li>
+        </ul>
+
+        <!-- Separador visual -->
+        <hr class="section-divider">
+
+        <h3>CATEGORÍAS</h3>
+        <ul>
+          <li><a routerLink="/categoria/vinos" routerLinkActive="active">Vinos</a></li>
+          <li><a routerLink="/categoria/licores" routerLinkActive="active">Licores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+</div>

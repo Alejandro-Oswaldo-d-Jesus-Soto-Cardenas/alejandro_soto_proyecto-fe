@@ -1,0 +1,83 @@
+<div>
+  <app-admin-pages-nav></app-admin-pages-nav>
+</div>
+
+
+<div class="dashboard-container">
+  <!-- Barra de acciones superior -->
+  <div class="dashboard-header">
+    <fieldset><legend><h2>Dashboard Administrativo</h2></legend></fieldset>
+
+    <h4>Bienvenido, {{ user.username }}</h4>
+      <div class="info-box">
+        <p><strong>Correo:</strong> {{ user.email }}</p>
+        <p><strong>Rol:</strong> {{ user.role }}</p>
+        <p><strong>Estado:</strong> 
+          <span [ngClass]="{ 'activo': user.status, 'inactivo': !user.status }">
+            {{ user.status ? 'Activo' : 'Inactivo' }}
+          </span>
+        </p>
+      </div>
+
+    
+    <div class="action-bar" *ngIf="isAuthenticated()">
+      <p class="dashboard-subtitle">Estadísticas de la Plataforma</p>
+      <button class="btn btn-logout" (click)="onLogout()"><mat-icon class="leave">keyboard_backspace</mat-icon>Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total de Productos</h3>
+      <p class="stat-value">{{ totalProducts }}</p>
+      <small>Productos activos en el inventario</small>
+    </div>
+    <div class="stat-card">
+      <h3>Total de Usuarios</h3>
+      <p class="stat-value">{{ totalUsers }}</p>
+      <small>Usuarios únicos registrados</small>
+    </div>
+    <div class="stat-card">
+      <h3>Visitas Hoy</h3>
+      <p class="stat-value">{{ visitsToday }}</p>
+      <small>Accesos a la plataforma en las últimas 24h</small>
+    </div>
+    <div class="stat-card">
+      <h3>Ventas del Mes</h3>
+      <p class="stat-value">{{ salesThisMonth }}</p>
+      <small>Transacciones completadas</small>
+    </div>
+  </div>
+
+  <!-- Actividad reciente -->
+  <div class="recent-activity">
+    <h3>Actividad Reciente</h3>
+    <table class="activity-table">
+      <thead>
+        <tr>
+          <th>Evento</th>
+          <th>Fecha</th>
+          <th>Detalles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let activity of recentActivities">
+          <td>{{ activity.event }}</td>
+          <td>{{ activity.date | date:'short' }}</td>
+          <td>{{ activity.details }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Gráfico -->
+  <div class="chart-section">
+    <h3>Gráfico de Productos por Categoría</h3>
+    <canvas baseChart
+            [data]="chartData"
+            [options]="chartOptions"
+            [type]="'bar'">
+    </canvas>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+.sidebar {
+  position: fixed;
+  color: white;
+  top: 0;
+  left: -350px;
+  width: 300px;
+  height: 100%;
+  background: linear-gradient(to bottom,  #300101,#860404f6);
+  box-shadow: 5px 0 10px rgba(61, 1, 1, 0.445);
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+img.toggle-btn {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: none;
+  color: white;
+  border: none;
+  padding: 1rem;
+  margin-top: 0.2rem;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 1001;
+  width: 60px;
+  vertical-align: middle;
+}
+
+.sidebar-logotype {
+  font-size: 2.5rem;
+  position: relative;
+  top: -0.5rem;
+  left: 4.8rem;
+  font-family: "Federo", sans-serif;
+  color: #ff0000;
+  text-shadow: 1px 1px 3px rgba(37, 1, 1, 0.911);
+}
+
+h3 {
+  text-transform: uppercase;
+  margin: 1rem 0 0.5rem 20px;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1rem 0;
+}
+
+.sidebar li {
+  margin: 0.3rem 0;
+}
+
+/* ==== ENLACES ==== */
+.side-nav-bar a {
+  display: block;
+  padding: 8px 25px;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  margin-left: 10px;
+}
+
+.side-nav-bar a:hover {
+  margin-left: 20px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff789;
+  transition: all 0.3s ease;
+}
+
+.side-nav-bar a.active {
+  margin-left: 20px;
+  background-color: rgba(39, 1, 1, 0.904);
+  color: #ffbb00;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* ==== ICONOS ==== */
+mat-icon {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+/* ==== SEPARADORES ==== */
+.section-divider {
+  width: 80%;
+  margin: 1rem auto;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  opacity: 0.7;
+}

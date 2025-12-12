@@ -1,0 +1,139 @@
+<!-- src/app/pages/products-crud/edit/edit.component.html -->
+<div class="container">
+  <h2 class="title">Editar Producto</h2>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+    <div class="form-group">
+      <label for="name">Nombre:</label>
+      <input 
+        id="name" 
+        formControlName="name" 
+        type="text" 
+        [class.invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched"
+      >
+      <div *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched" class="error">
+        El nombre es obligatorio.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="category">Categoría:</label>
+      <select 
+        id="category" 
+        formControlName="category" 
+        [class.invalid]="productForm.get('category')?.invalid && productForm.get('category')?.touched"
+      >
+        <option value="" disabled selected>Selecciona una categoría</option>
+        <option value="Vino">Vino</option>
+        <option value="Pisco">Pisco</option>
+      </select>
+      <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched" class="error">
+        La categoría es obligatoria.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="stock">Stock:</label>
+      <input 
+        id="stock" 
+        formControlName="stock" 
+        type="number" 
+        [class.invalid]="productForm.get('stock')?.invalid && productForm.get('stock')?.touched"
+      >
+      <div *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched" class="error">
+        El stock debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="unitPrice">Precio Unitario (PEN):</label>
+      <input 
+        id="unitPrice" 
+        formControlName="unitPrice" 
+        type="number" 
+        step="0.01" 
+        [class.invalid]="productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched"
+      >
+      <div *ngIf="productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched" class="error">
+        El precio debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="status">Estado:</label>
+      <div class="switch-container">
+        <input 
+          id="status" 
+          formControlName="status" 
+          type="checkbox" 
+          [class.invalid]="productForm.get('status')?.invalid && productForm.get('status')?.touched"
+        >
+        <span class="switch-label">Activar</span>
+      </div>
+      <div *ngIf="productForm.get('status')?.invalid && productForm.get('status')?.touched" class="error">
+        El estado es obligatorio.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="volumeMl">Volumen (ml):</label>
+      <input 
+        id="volumeMl" 
+        formControlName="volumeMl" 
+        type="number" 
+        [class.invalid]="productForm.get('volumeMl')?.invalid && productForm.get('volumeMl')?.touched"
+      >
+      <div *ngIf="productForm.get('volumeMl')?.invalid && productForm.get('volumeMl')?.touched" class="error">
+        El volumen debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="alcoholPercentage">Porcentaje de Alcohol (%):</label>
+      <input 
+        id="alcoholPercentage" 
+        formControlName="alcoholPercentage" 
+        type="number" 
+        step="0.01" 
+        [class.invalid]="productForm.get('alcoholPercentage')?.invalid && productForm.get('alcoholPercentage')?.touched"
+      >
+      <div *ngIf="productForm.get('alcoholPercentage')?.invalid && productForm.get('alcoholPercentage')?.touched" class="error">
+        El porcentaje debe ser mayor o igual a 0.
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="image">Imagen (URL):</label>
+      <input 
+        id="image" 
+        formControlName="image" 
+        type="text" 
+        [class.invalid]="productForm.get('image')?.invalid && productForm.get('image')?.touched"
+      >
+      <div *ngIf="productForm.get('image')?.invalid && productForm.get('image')?.touched" class="error">
+        La URL de la imagen es inválida (opcional).
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="description">Descripción:</label>
+      <textarea 
+        id="description" 
+        formControlName="description" 
+        [class.invalid]="productForm.get('description')?.invalid && productForm.get('description')?.touched"
+      ></textarea>
+      <div *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched" class="error">
+        La descripción es inválida (opcional).
+      </div>
+    </div>
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="btn btn-save" 
+        [disabled]="productForm.invalid" 
+        [attr.aria-label]="'Guardar cambios del producto'"
+      >
+        Guardar
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-back" 
+        (click)="onCancel()" 
+        [attr.aria-label]="'Cancelar y volver a la lista de productos'"
+      >
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

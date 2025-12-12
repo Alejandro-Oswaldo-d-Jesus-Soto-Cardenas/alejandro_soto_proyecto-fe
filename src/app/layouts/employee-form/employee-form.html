@@ -1,0 +1,92 @@
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="client-form">
+
+  <div *ngIf="message" 
+       [ngClass]="{'success-msg': messageType === 'success', 'error-msg': messageType === 'error'}"
+       class="message-box">
+    {{ message }}
+  </div>
+
+  <h1>{{ employeeToEdit ? 'EDITAR EMPLEADO' : 'AGREGAR EMPLEADO' }}</h1>
+
+  <!-- Nombre -->
+  <div class="form-group">
+    <label>Nombre(s):</label>
+    <input formControlName="name" type="text"
+           [ngClass]="{'is-invalid': f['name'].invalid && f['name'].touched, 'is-valid': f['name'].valid}" />
+    <div *ngIf="f['name'].invalid && f['name'].touched" class="error-msg-small">
+      <small>Solo letras permitidas.</small>
+    </div>
+  </div>
+
+<!-- Apellidos -->
+  <div class="form-group">
+    <label>Apellidos:</label>
+    <input formControlName="surnames" type="text"
+           [ngClass]="{'is-invalid': f['surnames'].invalid && f['surnames'].touched, 'is-valid': f['surnames'].valid}" />
+    <div *ngIf="f['surnames'].invalid && f['surnames'].touched" class="error-msg-small">
+      <small>Solo letras permitidas.</small>
+    </div>
+  </div>
+
+<!-- Número de Teléfono -->
+<div class="form-group">
+  <label>Número de Teléfono:</label>
+  <input formControlName="phoneNum" type="text" maxlength="9"
+         [ngClass]="{
+           'is-invalid': f['phoneNum'].invalid && f['phoneNum'].touched,
+           'is-valid': f['phoneNum'].valid
+         }" />
+  <div *ngIf="f['phoneNum'].invalid && f['phoneNum'].touched" class="error-msg-small">
+    <small>Debe contener exactamente 9 dígitos.</small>
+  </div>
+</div>
+
+  <!-- Cargo -->
+  <div class="form-group">
+    <label>Position:</label>
+    <select formControlName="position"
+      [ngClass]="{'is-invalid': f['position'].invalid && f['position'].touched, 'is-valid': f['position'].valid}" >
+        <option value="">Seleccione una posición</option>
+        <option *ngFor="let c of positions" [value]="c">{{ c }}</option>
+        </select>
+    <div *ngIf="f['position'].invalid && f['position'].touched" class="error-msg-small"></div>
+  </div>
+
+  <!-- Salario -->
+  <div class="form-group">
+    <label>Salario Mensual:</label>
+    <input formControlName="salary" type="number"
+           [ngClass]="{'is-invalid': f['salary'].invalid && f['salary'].touched, 'is-valid': f['salary'].valid}" />
+    <div *ngIf="f['salary'].invalid && f['salary'].touched" class="error-msg-small">
+      <small>Debe ser mayor o igual a 1300.</small>
+    </div>
+  </div>
+
+  <!-- Tipo de Documento -->
+  <div class="form-group">
+    <label>Tipo de Documento:</label>
+    <select formControlName="docType"
+            [ngClass]="{'is-invalid': f['docType'].invalid && f['docType'].touched, 'is-valid': f['docType'].valid}">
+      <option value="">Seleccione un tipo</option>
+      <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+    </select>
+  </div>
+
+  <!-- Número de Documento -->
+  <div class="form-group">
+    <label>Número de Documento:</label>
+    <input formControlName="docNum" type="text"
+    [maxlength]="docType === 'DNI' ? 8 : 15"
+           [ngClass]="{'is-invalid': f['docNum'].invalid && f['docNum'].touched, 'is-valid': f['docNum'].valid}" />
+    <div *ngIf="f['docNum'].errors?.['invalidDni']" class="error-msg-small">
+      <small>El DNI debe tener exactamente 8 dígitos.</small>
+    </div>
+    <div *ngIf="f['docNum'].errors?.['invalidCe']" class="error-msg-small">
+      <small>El CE puede tener hasta 15 caracteres alfanuméricos.</small>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="employeeForm.invalid">
+    {{ employeeToEdit ? 'ACTUALIZAR' : 'AGREGAR' }}
+  </button>
+</form>

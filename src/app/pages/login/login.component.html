@@ -1,0 +1,49 @@
+<body>
+
+<div class="login-container">
+  <h2>Inicio de Sesión</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    
+    <div class="form-group">
+      <label for="username">Usuario:</label>
+      <input id="username" formControlName="username" type="text">
+      <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" class="error">
+        El usuario es obligatorio.
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Correo-E:</label>
+      <input id="email" formControlName="email" type="text">
+      <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error">
+        El correo electrónico es obligatorio.
+      </div>
+    </div>
+
+    <div class="form-group password-group">
+      <label for="password">Contraseña:</label>
+
+      <div class="password-wrapper">
+        <input 
+          id="password"
+          formControlName="password"
+          [type]="showPassword ? 'text' : 'password'"
+        >
+
+        <!-- Botón de visibilidad de Contraseña -->
+        <button type="button" class="toggle-btn" (click)="togglePassword()">
+          <mat-icon>
+            {{ showPassword ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </button>
+      </div>
+
+      <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error">
+        La contraseña es obligatoria.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-login" [disabled]="loginForm.invalid">Iniciar Sesión</button>
+  </form>
+</div>
+</body>

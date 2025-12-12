@@ -1,0 +1,124 @@
+<div>
+  <app-admin-pages-nav></app-admin-pages-nav>
+</div>
+
+<div class="client-container">
+<fieldset><legend><h2>Empleados</h2></legend>
+
+<div id="toggleCards" >
+  <button (click)="toggleCards()">
+  {{ showCards ? 'Ocultar Tarjetas' : 'Mostrar Tarjetas' }}
+</button>
+</div>
+
+<div class="client-container">
+  <!-- Overlay para formulario -->
+<div class="overlay" *ngIf="showForm">
+  <div class="modal">
+    <button class="close-btn" (click)="closeForm()"><mat-icon>close</mat-icon></button>
+
+    <!-- Formulario reutilizable -->
+    <app-employee-form (addEmployee)="addEmployee($event)" [employeeToEdit]="employeeToEdit"
+    (updateEmployee)="updateEmployee($event)"
+    (cancel)="employeeToEdit = null"
+    (formClosed)="closeForm()"></app-employee-form>
+  </div>
+</div>
+
+  <div class="add-card">
+      <div><button class="add-btn" (click)="openForm()"><mat-icon class="add-icon">add</mat-icon>AGREGAR</button></div>
+      <div class="inner-box">
+      <h3>Nombre(s), Apellidos</h3>
+        <p><strong></strong>Nº de Teléfono</p>
+        <p>Tipo de Documento</p>
+        <p>Número de Documento</p>
+        <p>Salario Mensual</p>
+      </div>
+</div>
+</div>
+
+
+</fieldset>
+</div>
+  <!-- Lista de clientes a la derecha -->
+<div *ngIf="showCards">
+<h2>TARJETAS DE Empleados</h2>
+<app-draggable-carousel [items]="employees" [title]="'Clientes'" [itemTemplate]="clientCard">
+  <ng-template #clientCard let-client>
+      <div class="client-list" >
+        <div class="client-card" *ngFor="let employee of employees; index as i">
+          <img src="assets/maleUser.jpg" alt="User Profile Pic">
+            <div class="inner-box">
+              <h3>{{employee.name}}, {{employee.surnames}}</h3>
+              <p><strong>Teléfono: </strong> {{employee.phoneNum}}</p>
+              <p><strong>Tipo Documento: </strong>{{employee.docType}}</p>
+              <p><strong>Número Documento: </strong>{{employee.docNum}}</p>
+              <p><strong>Salario Mensual: </strong> S/. {{employee.salary}}</p>
+            </div>
+        </div>
+      </div>
+  </ng-template>
+</app-draggable-carousel>
+</div>
+<!-- Tabla dinámica -->
+<div class="tbt">
+<fieldset><legend><h2>Listado de Empleados</h2></legend>
+
+<!-- Filtros -->
+<div class="filters-bar">
+  <label>¿Busca algo en particular?</label>
+  <mat-icon class="search">search</mat-icon>
+  <input type="search" [(ngModel)]="searchTerm" placeholder="Nombre o Apellidos">
+
+  <select [(ngModel)]="statusFilter" name="statusFilter">
+    <option value="Todos">Todos</option>
+    <option value="Activo">Activo</option>
+    <option value="Inactivo">Inactivo</option>
+  </select>
+
+  <select [(ngModel)]="docTypeFilter" name="docTypeFilter">
+    <option value="Todos">Todos</option>
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+  </select>
+</div>
+
+<!-- Mensaje si está vacía -->
+
+<div class="tb">
+
+<table *ngIf="employees.length > 0" border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Apellidos</th>
+    <th>Teléfono</th>
+    <th>Tipo de Documento</th>
+    <th>Número de Documento</th>
+    <th>Posición Laboral</th>
+    <th>Salario Mensual</th>
+    <th>Fecha de adición</th>
+    <th>Estado</th>
+    <th>Acciones</th>
+  </tr>
+
+<!-- Recorrido con Pipe -->
+<tr *ngFor="let employee of employees | employeeFilter:statusFilter:docTypeFilter:searchTerm; let i = index; trackBy: trackById">
+  <td>{{ employee.id }}</td>
+  <td>{{ employee.name }}</td>
+  <td>{{ employee.surnames }}</td>
+  <td>{{ employee.phoneNum }}</td>
+  <td>{{ employee.docType }}</td>
+  <td>{{ employee.docNum }}</td>
+  <td>{{ employee.position }}</td>
+  <td>S/. {{ employee.salary }}</td>
+  <td>{{ employee.employedAt | date:'dd/mm/yyyy h:mm a' }}</td>
+  <td [ngClass]="employee.status ? 'status-active' : 'status-inactive'">{{ employee.status ? 'Activo' : 'Inactivo' }}</td>
+
+  <td><button class="restore-btn" (click)="restoreEmployee(i)"><mat-icon>play_arrow</mat-icon></button>
+    <button class="delete-btn" (click)="removeEmployee(i)"><mat-icon>pause</mat-icon></button>
+    <button class="edit-btn"(click)="openForm(i)"><mat-icon>edit</mat-icon></button></td>
+  </tr>
+
+</table>
+</div>
+</fieldset>

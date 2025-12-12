@@ -1,0 +1,150 @@
+/* Contenedor principal del header */
+.header {
+  display: flex;
+  flex-direction: column;       
+  align-items: center;         
+  background: linear-gradient(1050deg, #240101e3, #180101); 
+  backdrop-filter: blur(5px);
+  color: rgb(255, 0, 0); 
+  padding: 1rem 4rem 1rem 0px; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  border-bottom: #1a020293 solid 0.5px;
+  transition: all ease-in-out 0.5s;
+}
+/*Estilo del ícono de usuario*/
+#useri{
+  color: #ffffff;
+  vertical-align: middle;
+  font-size: 2rem;
+  padding: 0.5rem;
+  margin-bottom: 10px;
+  vertical-align: middle;
+}
+
+/* Estilo del título principal */
+.header h1 {
+  font-family: "Federo", sans-serif;
+  margin: 0; 
+  font-size: 3rem; 
+  text-shadow: 1px 1px 3px rgba(37, 1, 1, 0.911); 
+}
+
+/* Barra de navegación centrada debajo del título */
+.nav ul.top-nav-bar {
+  display: flex;        /* Coloca los enlaces en fila */
+  align-items: center;
+  gap: 2rem;            /* Espacio entre enlaces */
+  margin: 0 0 0 0; /* Separación del título */
+  list-style: none;
+}
+
+/* Estilo de los enlaces */
+.top-nav-bar li a {
+  position: relative;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  transition: color 0.3s ease-in-out;
+}
+
+.top-nav-bar li a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: rgb(248, 203, 80);
+  transform: translateX(-50%);
+  transition: width 0.3s ease-in-out;
+}
+
+.top-nav-bar li a:hover {
+  color: rgb(248, 203, 80);
+}
+
+.top-nav-bar li a:hover::after {
+  width: 100%;
+}
+
+.top-nav-bar button{
+  background: transparent;
+}
+
+.section-divider {
+  width: 65%;
+  margin: none;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  opacity: 0.7;
+}
+
+/* --- Dropdown general --- */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  z-index: 1;
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: linear-gradient(200deg, #490707e3, #180101); 
+  border: 1px solid rgba(255, 255, 255, 0.171);;
+  list-style: none;
+  padding: 10px 0;
+  margin: none;
+  min-width: 180px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown-menu li {
+  text-align: left;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 20px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #180101; 
+}
+
+/* Mostrar menú al pasar el mouse */
+.dropdown:hover .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Estilos responsivos para pantallas pequeñas */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column; 
+    align-items: center; 
+    transition: all ease-in-out 0.5s;
+  }
+
+  .header h1{
+    font-size: 100%; 
+    transition: all ease-in-out 0.5s;
+  }
+
+  .header li a {
+   font-size: 58%; 
+   transition: all ease-in-out 0.5s;
+  }
+  
+}

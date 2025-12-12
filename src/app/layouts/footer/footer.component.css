@@ -1,0 +1,27 @@
+.footer {
+  text-align: center;
+  background: linear-gradient(1910deg, #410303, #7a0101);
+  color: #fff;
+}
+
+.footer .container {
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.footer .socials a img {
+  width: 24px;
+  margin: 0 5px;
+  filter: brightness(0) invert(1);
+  transition: transform .3s;
+}
+
+.footer .socials a img:hover {
+  transition: transform .3s;
+  transform: scale(1.1);
+}
+

@@ -1,0 +1,64 @@
+<div>
+  <app-admin-pages-nav></app-admin-pages-nav>
+</div>
+
+  <fieldset>
+    <legend><h2>Ventas</h2></legend>
+
+    <div class="filters-bar">
+      <label>¿Busca algo en particular?</label>
+      <mat-icon class="search">search</mat-icon>
+      <input type="search" [(ngModel)]="searchTerm" placeholder="Cliente (nombre o DNI)">
+
+      <select [(ngModel)]="statusFilter">
+        <option value="Todos">Todos</option>
+        <option value="Pagado">Pagado</option>
+        <option value="Pendiente">Pendiente</option>
+      </select>
+
+      <select class="paymentFilter" [(ngModel)]="paymentFilter">
+        <option value="Todos">Todos</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Tarjeta">Tarjeta</option>
+        <option value="Yape">Yape</option>
+        <option value="Plin">Plin</option>
+      </select>
+    </div>
+
+    <table *ngIf="sales.length > 0">
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Documento de Identidad</th>
+        <th>Vendedor</th>
+        <th>Producto(s)</th>
+        <th>Fecha de Venta</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th>Método</th>
+        <th>Acciones</th>
+      </tr>
+
+      <tr *ngFor="let sale of sales | saleFilter: searchTerm : statusFilter : paymentFilter; trackBy: trackById">
+        <td>{{ sale.saleId }}</td>
+        <td>{{ sale.client.name }}, {{ sale.client.surnames }}</td>
+        <td>{{ sale.client.docNum }}</td>
+        <td>{{ sale.employee.name }}, {{ sale.employee.surnames }}</td>
+        <td>
+        <ul>
+          <li *ngFor="let p of sale.products">
+            {{ p.name }} (x{{ p.amount }}) — S/. {{ p.subtotal }}
+          </li>
+        </ul>
+      </td>
+        <td>{{ sale.saleDate | date:'dd/mm/yyyy h:mm a'}}</td>
+        <td>S/. {{ getSaleTotal(sale)}}</td>
+        <td [ngClass]="sale.status ? 'status-active' : 'status-inactive'">{{ sale.status ? 'Completada' : 'Cancelada' }}</td>
+        <td>{{ sale.paymentMethod.name }}</td>
+        <td>
+            <mat-icon class="delete-btn" (click)="removeSale(sale.saleId)">pause</mat-icon>
+        </td>
+      </tr>
+    </table>
+
+  </fieldset>
